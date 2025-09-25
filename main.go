@@ -6,15 +6,16 @@ type User struct {
 	NameUser string
 	Password string
 	Root bool
-	Rating int //100/100
 }
 //slicequaauser := []int{}
 func main(){
+	defer func () {
+		fmt.Println("Спасибо за то что использовали нас!")
+	}()
 	root := User{
 		Password : "12345", // Dont't ever to that
 		NameUser : "admin",
-		Root : true,
-		Rating : 100,		
+		Root : true,		
 	}
 	fmt.Println(root)
 	newUser := registrstration()
@@ -24,20 +25,16 @@ func registrstration() User{
 	var pswd string //For attributs Password
 	var name string
 	var root bool
-	var rate int // For attributs rating
 	fmt.Println("Введите имя: ")
-	fmt.Scan("%s", &name)
+	fmt.Scanf("%s", &name)
 	fmt.Println("Введите пароль: ")
-	fmt.Scan("%s", &pswd)
+	fmt.Scanf("%s", &pswd)
 	fmt.Println("Он будет с правами рута: ")
-	fmt.Scan("%t", &root)
-	fmt.Println("Введите рейтинг: ")
-	fmt.Scan("%d", &rate)
+	fmt.Scanf("%t", &root)
 	Newuser := User{
 		Password: pswd,
 		NameUser: name,
 		Root: root,
-		Rating: rate,
 	}
 	return Newuser
 }
