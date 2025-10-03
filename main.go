@@ -2,7 +2,10 @@ package main
 
 import (
 	"fmt"
+	"log"
 	"os"
+
+	"golang.org/x/crypto/bcrypt"
 )
 
 var users []User
@@ -14,12 +17,19 @@ type User struct {
 }
 
 func main() {
-
+	var rootpswd string
+	fmt.Println("Enter root password:")
+	fmt.Scanf("%s", &rootpswd)
+	hashedA, err := bcrypt.GenerateFromPassword([]byte(rootpswd), 8)
+	if err != nil {
+		log.Fatal(err)
+	}
+	hashedRP := string(hashedA)
 	defer func() {
 		fmt.Println(users)
 	}()
 	root := User{
-		Password: "12345", // Dont't ever to that
+		Password: hashedRP,
 		NameUser: "admin",
 		Root:     true,
 	}
@@ -47,8 +57,13 @@ func registrstration() User {
 	fmt.Scanf("%s", &pswd)
 	fmt.Println("It is root(true/false): ")
 	fmt.Scanf("%t", &root)
+	hashedBytes, err := bcrypt.GenerateFromPassword([]byte(pswd), 8)
+	if err != nil {
+		log.Fatal(err)
+	}
+	hashedPassword := string(hashedBytes)
 	Newuser := User{
-		Password: pswd,
+		Password: hashedPassword,
 		NameUser: name,
 		Root:     root,
 	}
@@ -59,24 +74,28 @@ func registrstration() User {
 func login() {
 	var login string
 	var pasw string
-	fmt.Println("Enter youe login: ")
+	fmt.Println("Enter your login: ")
 	fmt.Scanf("%s", &login)
-	fmt.Println("Enter you password: ")
+	fmt.Println("Enter your password: ")
 	fmt.Scanf("%s", &pasw)
 	found := false
 	for _, user := range users {
 		if user.NameUser == login {
 			found = true
-		}
-		if user.NameUser == login && user.Password == pasw {
-			if found != false {
+			err := bcrypt.CompareHashAndPassword([]byte(user.Password), []byte(pasw))
+			if err == nil {
 				shell(user)
+				return
+			} else {
+				fmt.Println("Password is incorrect!")
+				os.Exit(0)
 			}
-		} else {
-			fmt.Println("Password or login is incorrected!")
-			os.Exit(0)
 		}
+	}
 
+	if !found {
+		fmt.Println("User not found!")
+		os.Exit(0)
 	}
 
 }
@@ -99,6 +118,10 @@ func shell(lu User) {
 			fmt.Println("You are:", lu.NameUser)
 		case "exit":
 			os.Exit(0)
+		case "help":
+			fmt.Println("whoi - write your name")
+			fmt.Println("exit - exit to programm")
+			fmt.Println("checkall - if you is root, will write all users")
 		default:
 			fmt.Println("Incorrect command!")
 		}
