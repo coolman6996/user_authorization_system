@@ -1,7 +1,10 @@
-### Hi, this is my study project - A autorizatrion user system
-#### I used in this project a if-else, struct, pointers, defer, working with files etc.
-#### To build a project, you need to download the source code of the repository, and then run this command:
+### Hi, this is my project, user autorization system. You can use it in your projects and edit it to suit your needs. Comments are left in the code itself for clarity.
+#### To install you need write a these commands:
 ```
-go run main.go
+git clone https://github.com/coolman6996/user_authorization_system.git
 ```
-#### My programm have a functions such as a registration users, create a new user, with root looking a all users
+#### Later you need install all dependency:
+```
+go mod tidy
+```
+#### And that's it, you can use it in your projects
