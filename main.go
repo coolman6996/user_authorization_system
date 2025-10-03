@@ -14,6 +14,7 @@ type User struct {
 }
 
 func main() {
+
 	defer func() {
 		fmt.Println(users)
 	}()
@@ -24,15 +25,15 @@ func main() {
 	}
 	users = append(users, root)
 	var douser int
-	fmt.Println("Хай, напиши что хочешь сделать варианты: 1) Зарегистрироваться 2) Войти ")
+	fmt.Println("Hi, write what you want to do: 1) Register 2) Login ")
 	fmt.Scanf("%d", &douser)
 	if douser == 1 {
 		newUser := registrstration()
-		fmt.Println("Пользователь", newUser.NameUser, "успешно создан!")
+		fmt.Println("User", newUser.NameUser, "successfully created!")
 	} else if douser == 2 {
 		login()
 	} else {
-		fmt.Println("Ты неправильно ввел, попробуй еще раз")
+		fmt.Println("Your entered is incorrcted, try again!")
 	}
 
 }
@@ -40,11 +41,11 @@ func registrstration() User {
 	var pswd string //For attributs Password
 	var name string
 	var root bool
-	fmt.Println("Введите имя: ")
+	fmt.Println("Enter name: ")
 	fmt.Scanf("%s", &name)
-	fmt.Println("Введите пароль: ")
+	fmt.Println("Enter password: ")
 	fmt.Scanf("%s", &pswd)
-	fmt.Println("Он будет с правами рута: ")
+	fmt.Println("It is root(true/false): ")
 	fmt.Scanf("%t", &root)
 	Newuser := User{
 		Password: pswd,
@@ -58,9 +59,9 @@ func registrstration() User {
 func login() {
 	var login string
 	var pasw string
-	fmt.Println("Введи логин: ")
+	fmt.Println("Enter youe login: ")
 	fmt.Scanf("%s", &login)
-	fmt.Println("Введи пароль: ")
+	fmt.Println("Enter you password: ")
 	fmt.Scanf("%s", &pasw)
 	found := false
 	for _, user := range users {
@@ -72,7 +73,7 @@ func login() {
 				shell(user)
 			}
 		} else {
-			fmt.Println("Пароль или логин не верный!")
+			fmt.Println("Password or login is incorrected!")
 			os.Exit(0)
 		}
 
@@ -80,7 +81,7 @@ func login() {
 
 }
 func shell(lu User) {
-	fmt.Println("Вы успешно авторизовались!")
+	fmt.Println("You have successfully logged in.!")
 	for {
 		var command string
 		fmt.Printf(">>: ")
@@ -90,16 +91,16 @@ func shell(lu User) {
 		case "checkall":
 			troot := rootcheck(lu)
 			if troot != true {
-				fmt.Println("У вас недостаточно прав!")
+				fmt.Println("You don't have enough rights!")
 			} else {
-				fmt.Println("Все юзеры:", users)
+				fmt.Println("All users:", users)
 			}
 		case "whoi":
-			fmt.Println("Вы:", lu.NameUser)
+			fmt.Println("You are:", lu.NameUser)
 		case "exit":
 			os.Exit(0)
 		default:
-			fmt.Println("Неверная команда!")
+			fmt.Println("Incorrect command!")
 		}
 
 	}
